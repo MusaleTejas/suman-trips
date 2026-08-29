@@ -183,15 +183,23 @@ export default function Footer({ onOpenBooking }) {
                 </div>
               </a>
 
-              <div className="flex items-start gap-3 text-gray-300">
-                <div className="p-2 rounded-lg bg-gray-800 text-brand-400">
+              <a
+                href={BUSINESS_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-gray-300 hover:text-white group transition-colors"
+              >
+                <div className="p-2 rounded-lg bg-gray-800 text-brand-400 group-hover:bg-brand-500 group-hover:text-brand-dark transition-colors shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-gray-400">Base Location</div>
-                  <div className="font-medium text-white">{BUSINESS_INFO.location}</div>
+                  <div className="text-xs text-gray-400 flex items-center gap-1">
+                    <span>Office & Base Location</span>
+                    <span className="text-[10px] text-brand-400 group-hover:underline">➔ View Map</span>
+                  </div>
+                  <div className="font-medium text-white text-xs leading-relaxed mt-0.5">{BUSINESS_INFO.location}</div>
                 </div>
-              </div>
+              </a>
 
               <a
                 href={BUSINESS_INFO.instagramUrl}

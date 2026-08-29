@@ -88,32 +88,52 @@ export default function Contact() {
               </h3>
 
               <div className="space-y-2.5 text-xs sm:text-sm text-gray-700">
-                <div><strong>Business Name:</strong> SUMAN TRIPS</div>
+                <div><strong>Business Name:</strong> SUMAN TRIPS (Suman Tours and Travels)</div>
                 <div><strong>Proprietor:</strong> Vivek Parshuram Katare</div>
-                <div><strong>Base Station:</strong> Pune, Maharashtra, India</div>
-                <div><strong>Service Area:</strong> Local Pune, PCMC & All Maharashtra Outstation Routes</div>
+                <div><strong>Office Address:</strong> Kalubai Nagar, Wagholi, Pune, Maharashtra 412207</div>
+                <div><strong>Service Area:</strong> Local Pune, PCMC, Pune Airport & All Maharashtra Outstation Routes</div>
                 <div><strong>Instagram:</strong> <a href={BUSINESS_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-brand-700 font-bold underline">@suman_trips_7004</a></div>
               </div>
             </div>
 
             {/* Google Maps Location Preview Frame */}
-            <div className="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-              <div className="p-3 bg-gray-50 border-b border-gray-100 flex items-center justify-between text-xs font-bold text-gray-700">
+            <div className="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-md">
+              <div className="p-3.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between text-xs font-bold text-gray-800">
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-brand-600" />
-                  Service Hub: Pune, Maharashtra
+                  <MapPin className="w-4 h-4 text-brand-600 shrink-0" />
+                  <span>Wagholi, Pune Office & Hub</span>
                 </span>
-                <span className="text-gray-400 font-normal">All Pune Localities Covered</span>
+                <a
+                  href={BUSINESS_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] text-brand-700 hover:text-brand-800 font-extrabold underline flex items-center gap-1"
+                >
+                  Open in Google Maps ➔
+                </a>
               </div>
-              <div className="h-48 w-full bg-gray-200 relative">
+              <div className="h-56 w-full bg-gray-100 relative">
                 <iframe
-                  title="Suman Trips Pune Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04711156094!2d73.7929267156108!3d18.524545043542287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf2e67461101%3A0x828d43bf9d9ee343!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                  title="Suman Tours and Travels Wagholi Pune Location"
+                  src={BUSINESS_INFO.googleMapsEmbedUrl}
                   className="w-full h-full border-0"
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
+              </div>
+              <div className="p-3 bg-amber-50/70 border-t border-amber-200/80 flex items-center justify-between text-xs text-gray-700">
+                <span className="text-[11px] text-gray-600">
+                  📍 <strong>Kalubai Nagar, Wagholi, Pune</strong>
+                </span>
+                <a
+                  href={BUSINESS_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 bg-brand-500 hover:bg-brand-600 text-brand-dark font-bold text-[11px] rounded-lg shadow-sm transition-all"
+                >
+                  Get Directions
+                </a>
               </div>
             </div>
 
