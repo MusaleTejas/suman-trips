@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
-import { Star, MessageSquare, Plus, CheckCircle2, ThumbsUp, Sparkles, User, MapPin, X } from 'lucide-react';
+import { Star, MessageSquare, Plus, CheckCircle2, ThumbsUp, Sparkles, User, MapPin, X, ShieldCheck } from 'lucide-react';
 import { TESTIMONIALS, BUSINESS_INFO } from '../data/tripsData';
+import { sanitizeInput, isSuspiciousPayload } from '../utils/security';
 
 export default function Reviews() {
   const [reviewsList, setReviewsList] = useState(() => {
     const saved = localStorage.getItem('suman_trips_custom_reviews');
     if (saved) {
       try {
-        return [...JSON.parse(saved), ...TESTIMONIALS];
+        const parsed = JSON.parse(saved);
+        // Sanitize stored items on read as defense in depth
+        const sanitizedSaved = parsed.map(item => ({
+          ...item,
+          name: sanitizeInput(item.name, 60),
+          location: sanitizeInput(item.location, 60),
+          comment: sanitizeInput(item.comment, 300)
+        }));
+        return [...sanitizedSaved, ...TESTIMONIALS];
       } catch {
         return TESTIMONIALS;
       }
@@ -35,22 +44,34 @@ export default function Reviews() {
 
   const handleReviewSubmit = (e) => {
     e.preventDefault();
-    if (!newReview.name || !newReview.comment) return;
+    if (!newReview.name.trim() || !newReview.comment.trim()) return;
+
+    // Security sanitization on review fields
+    const sanitizedName = sanitizeInput(newReview.name, 60);
+    const sanitizedLocation = sanitizeInput(newReview.location || 'Pune, MH', 60);
+    const sanitizedComment = sanitizeInput(newReview.comment, 300);
+
+    if (!sanitizedName || !sanitizedComment) return;
+    if (isSuspiciousPayload(newReview.name) || isSuspiciousPayload(newReview.comment)) {
+      alert("Invalid characters detected in review submission.");
+      return;
+    }
 
     const entry = {
       id: Date.now(),
-      name: newReview.name,
-      location: newReview.location || 'Pune, MH',
-      rating: Number(newReview.rating),
-      tripType: newReview.tripType,
-      comment: newReview.comment,
+      name: sanitizedName,
+      location: sanitizedLocation,
+      rating: Math.min(5, Math.max(1, Number(newReview.rating) || 5)),
+      tripType: sanitizeInput(newReview.tripType, 50),
+      comment: sanitizedComment,
       date: 'Just Now',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'
     };
 
     const customReviews = JSON.parse(localStorage.getItem('suman_trips_custom_reviews') || '[]');
     customReviews.unshift(entry);
-    localStorage.setItem('suman_trips_custom_reviews', JSON.stringify(customReviews));
+    // Keep max 20 custom reviews
+    localStorage.setItem('suman_trips_custom_reviews', JSON.stringify(customReviews.slice(0, 20)));
 
     setReviewsList([entry, ...reviewsList]);
     setSubmittedMessage(true);

@@ -1,4 +1,4 @@
-﻿# 🚖 SUMAN TRIPS — Official Travel & Cab Booking Platform
+# 🚖 SUMAN TRIPS — Official Travel & Cab Booking Platform
 
 <p align="center">
   <img src="public/assets/logo.png" alt="SUMAN TRIPS Logo" width="140" />
@@ -52,8 +52,13 @@ This client website was designed, architected, and developed with high-performan
 * 📷 **Dedicated Instagram Hub (`/instagram`)**:
   * Live embedded account frame (`https://www.instagram.com/suman_trips_7004`).
   * Story highlights, post inspector popup, and traveler community hashtag invites.
-* ⭐ **Customer Reviews & Testimonials**: Verified 5-star traveler experiences with interactive review submission modal.
-* 📞 **Floating 24/7 Action Buttons**: Sticky mobile bottom action bar (Call Now, WhatsApp, Book Now) and floating WhatsApp support widget.
+* 🔒 **Enterprise-Grade Security & Anti-Hacking Protection**:
+  * **Anti-XSS & HTML Sanitization**: All user strings cleaned of tags, scripts, and event handlers.
+  * **SQLi & Command Injection Shield**: Pattern matching algorithms to detect and block SQL/script injection payloads.
+  * **Invisible Anti-Bot Honeypot**: Hidden decoy field trapping automated spam robots.
+  * **Client-Side Rate Limiting & Cooldown Protection**: Throttles malicious brute-force spamming.
+  * **Strict Data Whitelisting**: Indian 10-digit mobile verification, RFC 5322 email checking, and length bounding.
+  * **Security HTTP Headers**: `nosniff`, `strict-origin-when-cross-origin`, and restricted permissions policy.
 
 ---
 
